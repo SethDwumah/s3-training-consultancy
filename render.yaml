@@ -1,0 +1,23 @@
+services:
+  - type: web
+    name: s3-training-consultancy
+    runtime: node
+    plan: starter
+    buildCommand: node --check server.mjs && node --check handler.mjs
+    startCommand: node server.mjs
+    healthCheckPath: /
+    disk:
+      name: s3-enquiries
+      mountPath: /var/data
+      sizeGB: 1
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: DATA_DIR
+        value: /var/data/s3
+      - key: ENQUIRY_RECIPIENT
+        value: sethdwumah9@gmail.com
+      - key: ENQUIRY_FROM
+        sync: false
+      - key: RESEND_API_KEY
+        sync: false
